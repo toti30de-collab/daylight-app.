@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10131c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Daylight">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>Daylight — Daily Planner</title>
+<style>
+:root{--bg:#10131c;--panel:#191e2a;--panel2:#202737;--line:#30394b;--text:#f3f5f8;--muted:#aab3c3;--gold:#e9bd68;--gold2:#f3d99f;--green:#83c8a0;--red:#f08e8e;--radius:18px;--shadow:0 14px 34px rgba(0,0,0,.22)}
+*{box-sizing:border-box}html{color-scheme:dark}body{margin:0;background:radial-gradient(1000px 600px at 80% -15%,#273149 0%,transparent 60%),var(--bg);color:var(--text);font:16px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.app{max-width:1000px;margin:0 auto;padding:24px 18px calc(34px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(145deg,#f3d99f,#c8913e);display:grid;place-items:center;color:#191e2a;font-weight:900;font-size:21px;box-shadow:0 7px 20px #bd8b3d33}.brand h1{font-size:20px;letter-spacing:.02em;margin:0}.brand p{margin:2px 0 0;font-size:12px;color:var(--muted)}.today-date{text-align:right;color:var(--muted);font-size:13px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;background:#171c27;border:1px solid var(--line);padding:7px;border-radius:16px;margin-bottom:20px;position:sticky;top:8px;z-index:5;box-shadow:var(--shadow)}.tab{border:0;border-radius:11px;background:transparent;color:var(--muted);padding:11px 8px;font-weight:650;font-size:14px}.tab[aria-selected="true"]{background:var(--gold);color:#1d2028}.tab span{display:block;font-size:17px;margin-bottom:1px}
+.panel{display:none}.panel.active{display:block}.grid{display:grid;grid-template-columns:1.12fr .88fr;gap:16px}.card{background:linear-gradient(180deg,#1c2230,#181e29);border:1px solid var(--line);border-radius:var(--radius);padding:19px;box-shadow:var(--shadow);min-width:0}.card+.card{margin-top:14px}.card h2,.card h3{margin:0 0 6px}.card h2{font-size:20px}.card h3{font-size:16px}.sub{color:var(--muted);font-size:13px;margin:0 0 15px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}.count{font-size:12px;color:var(--muted)}
+.row{display:flex;gap:9px;align-items:center}.stack{display:grid;gap:10px}.field{width:100%;min-width:0;background:#111722;border:1px solid var(--line);border-radius:11px;color:var(--text);padding:11px 12px;outline:none}.field:focus{border-color:var(--gold)}.field::placeholder{color:#778296}.field-label{display:block;font-size:12px;color:var(--muted);margin:0 0 6px}.btn{border:1px solid transparent;border-radius:11px;padding:11px 14px;background:var(--gold);color:#1d2028;font-weight:750;white-space:nowrap}.btn:hover{background:var(--gold2)}.btn.secondary{background:#273145;color:var(--text);border-color:#3a465d}.btn.ghost{background:transparent;color:var(--muted);border-color:var(--line)}.btn.danger{background:#492b35;color:#ffd6d6;border-color:#71404b}.btn.small{padding:7px 10px;font-size:12px}.btn:disabled{opacity:.45;cursor:not-allowed}
+.empty{border:1px dashed #3a4659;border-radius:13px;padding:20px;text-align:center;color:var(--muted);font-size:13px}.task-list,.habit-list,.connection-list{display:grid;gap:9px}.task,.habit,.connection{display:flex;align-items:center;gap:11px;border:1px solid var(--line);background:#151b26;border-radius:13px;padding:11px 12px}.task.done .task-title{text-decoration:line-through;color:#8490a2}.task-time{font-size:12px;color:var(--gold);min-width:56px}.task-title{flex:1;overflow-wrap:anywhere}.check{width:21px;height:21px;accent-color:var(--gold);flex:0 0 auto}.delete{border:0;background:transparent;color:#8e9aae;font-size:18px;padding:2px 5px}.delete:hover{color:var(--red)}
+.timer-wrap{text-align:center;padding:10px 0 4px}.timer{font-size:clamp(48px,10vw,66px);font-variant-numeric:tabular-nums;font-weight:750;letter-spacing:-.04em;margin:7px 0 12px}.timer-mode{color:var(--gold);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase}.timer-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}.presets{display:flex;justify-content:center;gap:7px;margin:10px 0 15px}.preset{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:7px 12px;font-size:12px}.preset.active{border-color:var(--gold);color:var(--gold)}
+.progress{height:7px;background:#30394b;border-radius:20px;overflow:hidden;margin:12px 0}.progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#c8913e,#f3d99f);border-radius:20px;transition:width .2s}.habit{justify-content:space-between}.habit-main{display:flex;align-items:center;gap:10px;min-width:0}.habit-name{font-weight:600;overflow-wrap:anywhere}.streak{font-size:11px;color:var(--gold);white-space:nowrap}.small-note{font-size:12px;color:var(--muted)}
+.alarm-time{font-size:clamp(42px,9vw,58px);font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums;margin:10px 0}.alarm-status{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:999px;padding:6px 10px;font-size:12px;color:var(--muted)}.dot{width:7px;height:7px;border-radius:50%;background:#758195}.dot.on{background:var(--green);box-shadow:0 0 0 4px #83c8a01c}.alarm-controls{display:grid;grid-template-columns:1fr auto;gap:9px;align-items:end}.toggle-line{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:13px;margin-top:12px}.toggle-line input{accent-color:var(--gold);width:17px;height:17px}.notice{font-size:12px;color:var(--muted);background:#202a3a;border:1px solid #344159;border-radius:12px;padding:11px 12px;margin-top:14px}
+.connection{display:block}.connection-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.connection-person{font-weight:700}.connection-type{font-size:11px;color:var(--gold);margin-top:2px}.connection-note{white-space:pre-wrap;overflow-wrap:anywhere;color:#d9deea;font-size:13px;margin:9px 0}.connection-meta{font-size:11px;color:var(--muted)}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:10px}.install-btn{border:1px solid #6b5632;background:#282316;color:var(--gold2);border-radius:10px;padding:8px 11px;font-size:12px;font-weight:700;display:none}
+.footer{text-align:center;color:#748096;font-size:11px;padding:18px 5px 0}
+@media(max-width:720px){.app{padding:18px 12px calc(100px + env(safe-area-inset-bottom))}.grid{grid-template-columns:1fr}.tabs{position:fixed;top:auto;bottom:calc(8px + env(safe-area-inset-bottom));left:10px;right:10px;max-width:680px;margin:0 auto;gap:4px;padding:6px;background:rgba(23,28,39,.96);backdrop-filter:blur(18px);z-index:20}.tab{font-size:12px;padding:8px 3px}.tab span{font-size:18px}.card{padding:16px}.today-date{font-size:11px}}
+@media(max-width:390px){.brand p{display:none}.tab{font-size:11px}.row.mobile-stack{align-items:stretch}.alarm-controls{grid-template-columns:1fr}.two-col{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="brand"><div class="logo">D</div><div><h1>Daylight</h1><p>A little more intention, every day.</p></div></div>
+  <div style="display:flex;align-items:center;gap:9px"><button class="install-btn" id="installButton" type="button">Install app</button><div class="today-date" id="headerDate"></div></div>
+</header>
+<nav class="tabs" role="tablist" aria-label="Main sections">
+  <button class="tab" role="tab" aria-selected="true" data-tab="today"><span>☀</span>Today</button>
+  <button class="tab" role="tab" aria-selected="false" data-tab="habits"><span>✓</span>Habits</button>
+  <button class="tab" role="tab" aria-selected="false" data-tab="alarm"><span>◷</span>Alarm</button>
+  <button class="tab" role="tab" aria-selected="false" data-tab="relationship"><span>♡</span>Relationship</button>
+</nav>
+
+<main>
+<section class="panel active" id="today" role="tabpanel">
+  <div class="grid">
+    <div>
+      <article class="card">
+        <div class="section-head"><div><h2>Today's schedule</h2><p class="sub" id="scheduleDate">Make space for what matters.</p></div><span class="count" id="taskCount">0 tasks</span></div>
+        <form id="taskForm" class="stack">
+          <input id="taskTitle" class="field" maxlength="90" placeholder="What needs to get done?" required>
+          <div class="row"><input id="taskTime" type="time" class="field" aria-label="Task time" style="max-width:145px"><button class="btn" type="submit">Add task +</button></div>
+        </form>
+        <div style="height:14px"></div><div class="task-list" id="taskList"></div>
+      </article>
+    </div>
+    <div>
+      <article class="card">
+        <h2>Focus timer</h2><p class="sub">Work in a focused session, then take a break.</p>
+        <div class="timer-wrap"><div class="timer-mode" id="timerMode">Focus session</div><div class="timer" id="timerDisplay">25:00</div>
+        <div class="progress"><i id="timerProgress"></i></div>
+        <div class="presets"><button class="preset active" data-minutes="25" data-mode="Focus">25 min</button><button class="preset" data-minutes="5" data-mode="Break">5 min break</button><button class="preset" data-minutes="15" data-mode="Long break">15 min</button></div>
+        <div class="timer-actions"><button class="btn" id="timerStart">Start</button><button class="btn secondary" id="timerReset">Reset</button></div></div>
+        <p class="small-note" style="text-align:center;margin:14px 0 0">Keep this page open while the timer runs.</p>
+      </article>
+      <article class="card"><div class="section-head"><h3>A quick reminder</h3></div><p class="sub" style="margin:0">You do not have to do everything at once. Pick the next useful step.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="panel" id="habits" role="tabpanel">
+  <article class="card">
+    <div class="section-head"><div><h2>Daily habits</h2><p class="sub">Small actions become steady routines.</p></div><span class="count" id="habitSummary">0 completed today</span></div>
+    <form id="habitForm" class="row"><input id="habitName" class="field" maxlength="60" placeholder="Add a habit (e.g. Read 10 pages)" required><button class="btn" type="submit">Add</button></form>
+    <div style="height:15px"></div><div class="habit-list" id="habitList"></div>
+  </article>
+  <article class="card"><h3>Streaks</h3><p class="sub" style="margin-bottom:0">A streak counts consecutive calendar days, including today, that you checked off a habit.</p></article>
+</section>
+
+<section class="panel" id="alarm" role="tabpanel">
+  <article class="card">
+    <h2>Alarm</h2><p class="sub">Set a reminder for a time that matters.</p>
+    <div class="alarm-time" id="alarmBigTime">--:--</div><div class="alarm-status"><i class="dot" id="alarmDot"></i><span id="alarmStatus">No alarm enabled</span></div>
+    <div style="height:22px"></div>
+    <form id="alarmForm" class="stack">
+      <div class="alarm-controls"><div><label class="field-label" for="alarmTime">Alarm time</label><input id="alarmTime" type="time" class="field" required></div><button class="btn" type="submit">Save alarm</button></div>
+      <label class="toggle-line"><input id="alarmDaily" type="checkbox" checked> Repeat every day</label>
+    </form>
+    <div class="row" style="margin-top:16px;flex-wrap:wrap"><button class="btn secondary" id="alarmToggle" type="button">Enable alarm</button><button class="btn ghost" id="testSound" type="button">Test sound</button><button class="btn ghost" id="notificationButton" type="button">Enable notifications</button></div>
+    <div class="notice">Important: the alarm can sound and notify only while this page is allowed to run. A closed browser, powered-off phone, or suspended mobile tab can prevent it from firing. Use your phone's built-in Clock app for alarms you cannot miss.</div>
+  </article>
+  <article class="card"><h3>Notification permission</h3><p class="sub" id="notificationStatus" style="margin-bottom:0">Browser notification status will appear here.</p></article>
+</section>
+
+<section class="panel" id="relationship" role="tabpanel">
+  <article class="card">
+    <h2>Relationship check-ins</h2><p class="sub">Keep thoughtful notes about the people who matter to you. Entries stay on this device.</p>
+    <form id="connectionForm" class="stack">
+      <div class="two-col"><div><label class="field-label" for="personName">Person</label><input id="personName" class="field" maxlength="60" placeholder="Name or nickname" required></div><div><label class="field-label" for="relationshipType">Relationship</label><select id="relationshipType" class="field"><option>Friend</option><option>Family</option><option>Partner</option><option>Classmate</option><option>Other</option></select></div></div>
+      <div><label class="field-label" for="connectionNote">A thought or check-in</label><textarea id="connectionNote" class="field" rows="3" maxlength="500" placeholder="Something you appreciated, a conversation to follow up on, or a kind action to take…"></textarea></div>
+      <div class="row mobile-stack"><div style="flex:1"><label class="field-label" for="checkInDate">Next check-in (optional)</label><input id="checkInDate" type="date" class="field"></div><button class="btn" type="submit">Save check-in</button></div>
+    </form>
+  </article>
+  <article class="card"><div class="section-head"><h3>Your check-ins</h3><span class="count" id="connectionCount">0 saved</span></div><div class="connection-list" id="connectionList"></div></article>
+</section>
+</main>
+<div class="footer">Your information is saved in this browser on this device. It is not encrypted or synced.</div>
+</div>
+<script>
+(() => {
+  'use strict';
+  const STORAGE_KEY = 'daylight_app_v1';
+  const $ = (id) => document.getElementById(id);
+  const todayKey = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
+  const dateFromKey = (key) => { const [y,m,d] = key.split('-').map(Number); return new Date(y,m-1,d); };
+  const fmtDate = (date) => new Intl.DateTimeFormat(undefined,{weekday:'long',month:'long',day:'numeric'}).format(date);
+  const safeText = (value) => String(value ?? '');
+  const defaultState = {tasks:[],habits:[],connections:[],alarm:{time:'07:00',daily:true,enabled:false,nextAt:null,lastFired:null},timer:{duration:1500,remaining:1500,running:false,endAt:null,mode:'Focus'}};
+  let state = loadState();
+  let timerInterval = null;
+  let audioContext = null;
+
+  function loadState(){
+    try { const raw = localStorage.getItem(STORAGE_KEY); if(!raw) return structuredClone(defaultState); const parsed = JSON.parse(raw); return {...structuredClone(defaultState),...parsed,alarm:{...defaultState.alarm,...(parsed.alarm||{})},timer:{...defaultState.timer,...(parsed.timer||{})}}; }
+    catch(e){ console.warn('Could not read saved data',e); return structuredClone(defaultState); }
+  }
+  function save(){ try { localStorage.setItem(STORAGE_KEY,JSON.stringify(state)); } catch(e){ console.error(e); alert('Your browser could not save this change. Check available storage space or browser settings.'); } }
+  function make(tag, className, text){ const el=document.createElement(tag); if(className) el.className=className; if(text!==undefined) el.textContent=text; return el; }
+  function delButton(label, action){ const b=make('button','delete','×'); b.type='button'; b.setAttribute('aria-label',label); b.addEventListener('click',action); return b; }
+
+  // Tabs
+  document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{
+    document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',String(b===btn)));
+    document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===btn.dataset.tab));
+  }));
+
+  // Header and schedule
+  $('headerDate').textContent = fmtDate(new Date());
+  $('scheduleDate').textContent = fmtDate(new Date());
+  function renderTasks(){
+    const list=$('taskList'); list.replaceChildren();
+    const day=todayKey(); const tasks=state.tasks.filter(t=>t.date===day).sort((a,b)=>(a.time||'99:99').localeCompare(b.time||'99:99'));
+    $('taskCount').textContent=`${tasks.filter(t=>!t.done).length} remaining`;
+    if(!tasks.length){ list.append(make('div','empty','Your schedule is clear. Add a task above to get started.')); return; }
+    tasks.forEach(task=>{
+      const item=make('div','task'+(task.done?' done':''));
+      const check=make('input','check'); check.type='checkbox'; check.checked=!!task.done; check.setAttribute('aria-label',`Mark ${task.title} complete`);
+      check.addEventListener('change',()=>{task.done=check.checked;save();renderTasks();});
+      const time=make('span','task-time',task.time||'Any time'); const title=make('span','task-title',task.title);
+      item.append(check,time,title,delButton('Delete task',()=>{state.tasks=state.tasks.filter(t=>t.id!==task.id);save();renderTasks();})); list.append(item);
+    });
+  }
+  $('taskForm').addEventListener('submit',e=>{e.preventDefault();const title=$('taskTitle').value.trim();if(!title)return;state.tasks.push({id:crypto.randomUUID?.()||String(Date.now()+Math.random()),title,time:$('taskTime').value,date:todayKey(),done:false});save();$('taskTitle').value='';$('taskTime').value='';renderTasks();});
+
+  // Focus timer
+  function timerRemaining(){ if(state.timer.running && state.timer.endAt) return Math.max(0,Math.ceil((state.timer.endAt-Date.now())/1000)); return Math.max(0,state.timer.remaining); }
+  function displayTimer(){
+    const rem=timerRemaining(); const mm=String(Math.floor(rem/60)).padStart(2,'0'); const ss=String(rem%60).padStart(2,'0'); $('timerDisplay').textContent=`${mm}:${ss}`; $('timerMode').textContent=state.timer.mode==='Focus'?'Focus session':state.timer.mode;
+    const elapsed=state.timer.duration-rem; $('timerProgress').style.width=`${Math.max(0,Math.min(100,elapsed/state.timer.duration*100))}%`;
+    $('timerStart').textContent=state.timer.running?'Pause':(rem===0?'Start again':'Start');
+  }
+  function chooseTimer(minutes,mode){
+    clearInterval(timerInterval); state.timer={duration:minutes*60,remaining:minutes*60,running:false,endAt:null,mode};save();
+    document.querySelectorAll('.preset').forEach(b=>b.classList.toggle('active',Number(b.dataset.minutes)===minutes));displayTimer();
+  }
+  document.querySelectorAll('.preset').forEach(b=>b.addEventListener('click',()=>chooseTimer(Number(b.dataset.minutes),b.dataset.mode)));
+  $('timerStart').addEventListener('click',()=>{
+    if(state.timer.running){state.timer.remaining=timerRemaining();state.timer.running=false;state.timer.endAt=null;clearInterval(timerInterval);save();displayTimer();return;}
+    if(timerRemaining()<=0) state.timer.remaining=state.timer.duration;
+    state.timer.running=true;state.timer.endAt=Date.now()+state.timer.remaining*1000;save();
+    clearInterval(timerInterval);timerInterval=setInterval(()=>{
+      const rem=timerRemaining();displayTimer();
+      if(rem<=0){state.timer.running=false;state.timer.remaining=0;state.timer.endAt=null;clearInterval(timerInterval);save();playAlarmSound();sendNotification('Focus timer finished','Your session is complete. Take a short break.');displayTimer();}
+    },250);
+    displayTimer();
+  });
+  $('timerReset').addEventListener('click',()=>{clearInterval(timerInterval);state.timer.running=false;state.timer.remaining=state.timer.duration;state.timer.endAt=null;save();displayTimer();});
+  if(state.timer.running){ if(timerRemaining()<=0){state.timer.running=false;state.timer.remaining=0;state.timer.endAt=null;save();}else{timerInterval=setInterval(()=>{displayTimer();if(timerRemaining()<=0){state.timer.running=false;state.timer.remaining=0;state.timer.endAt=null;clearInterval(timerInterval);save();playAlarmSound();sendNotification('Focus timer finished','Your session is complete. Take a short break.');displayTimer();}},250); }}
+  displayTimer();
+
+  // Habits and consecutive-day streak calculation
+  function streakFor(habit){
+    const done=new Set(habit.doneDates||[]); let cursor=dateFromKey(todayKey());
+    if(!done.has(todayKey())) cursor.setDate(cursor.getDate()-1);
+    let streak=0;
+    while(done.has(`${cursor.getFullYear()}-${String(cursor.getMonth()+1).padStart(2,'0')}-${String(cursor.getDate()).padStart(2,'0')}`)&&streak<3660){streak++;cursor.setDate(cursor.getDate()-1);}
+    return streak;
+  }
+  function renderHabits(){
+    const list=$('habitList');list.replaceChildren();const today=todayKey();let complete=0;
+    if(!state.habits.length)list.append(make('div','empty','No habits yet. Add one small routine to begin.'));
+    state.habits.forEach(h=>{
+      const done=(h.doneDates||[]).includes(today);if(done)complete++;
+      const item=make('div','habit');const main=make('div','habit-main');const check=make('input','check');check.type='checkbox';check.checked=done;check.setAttribute('aria-label',`Mark ${h.name} complete today`);
+      check.addEventListener('change',()=>{h.doneDates=h.doneDates||[];if(check.checked&&!h.doneDates.includes(today))h.doneDates.push(today);if(!check.checked)h.doneDates=h.doneDates.filter(d=>d!==today);save();renderHabits();});
+      const name=make('span','habit-name',h.name);main.append(check,name);const right=make('div','row');right.append(make('span','streak',`🔥 ${streakFor(h)} day${streakFor(h)===1?'':'s'}`),delButton('Delete habit',()=>{state.habits=state.habits.filter(x=>x.id!==h.id);save();renderHabits();}));item.append(main,right);list.append(item);
+    });
+    $('habitSummary').textContent=`${complete} of ${state.habits.length} completed today`;
+  }
+  $('habitForm').addEventListener('submit',e=>{e.preventDefault();const name=$('habitName').value.trim();if(!name)return;state.habits.push({id:crypto.randomUUID?.()||String(Date.now()+Math.random()),name,doneDates:[]});save();$('habitName').value='';renderHabits();});
+
+  // Web Audio alarm sound
+  async function getAudio(){
+    const AudioCtx=window.AudioContext||window.webkitAudioContext;if(!AudioCtx)return null;
+    try{if(!audioContext)audioContext=new AudioCtx();if(audioContext.state==='suspended')await audioContext.resume();return audioContext;}catch(e){console.warn('Audio unavailable',e);return null;}
+  }
+  async function playAlarmSound(){
+    const ctx=await getAudio();if(!ctx)return;
+    const start=ctx.currentTime;
+    [0,0.55,1.1,1.65].forEach((offset,i)=>{const osc=ctx.createOscillator();const gain=ctx.createGain();osc.type='sine';osc.frequency.setValueAtTime(i%2?880:660,start+offset);gain.gain.setValueAtTime(0.0001,start+offset);gain.gain.exponentialRampToValueAtTime(0.22,start+offset+0.025);gain.gain.exponentialRampToValueAtTime(0.0001,start+offset+0.36);osc.connect(gain);gain.connect(ctx.destination);osc.start(start+offset);osc.stop(start+offset+0.4);});
+  }
+  function sendNotification(title,body){
+    if('Notification' in window && Notification.permission==='granted'){
+      try{new Notification(title,{body,tag:'daylight-reminder'});}catch(e){console.warn('Notification could not be shown',e);}
+    }
+  }
+  function updateNotificationStatus(){
+    const status=!('Notification'in window)?'This browser does not support notifications.':Notification.permission==='granted'?'Notifications are enabled.':Notification.permission==='denied'?'Notifications are blocked in browser settings.':'Notifications have not been enabled.';
+    $('notificationStatus').textContent=status;$('notificationButton').textContent=Notification.permission==='granted'?'Notifications enabled':'Enable notifications';
+  }
+  $('notificationButton').addEventListener('click',async()=>{
+    if(!('Notification'in window)){alert('This browser does not support notifications.');return;}
+    try{await Notification.requestPermission();}catch(e){console.warn(e);}updateNotificationStatus();
+  });
+  $('testSound').addEventListener('click',()=>playAlarmSound());
+
+  // Alarm is checked while this page is running. It is not a replacement for the phone's Clock app.
+  function computeNextAlarm(time,daily){
+    const [hours,minutes]=time.split(':').map(Number);const now=new Date();const next=new Date(now);next.setHours(hours,minutes,0,0);
+    if(next<=now)next.setDate(next.getDate()+1);
+    return next.getTime();
+  }
+  function renderAlarm(){
+    $('alarmTime').value=state.alarm.time||'07:00';$('alarmDaily').checked=!!state.alarm.daily;$('alarmBigTime').textContent=state.alarm.time||'--:--';
+    $('alarmDot').classList.toggle('on',!!state.alarm.enabled);$('alarmStatus').textContent=state.alarm.enabled?`Enabled${state.alarm.nextAt?` · next ${new Date(state.alarm.nextAt).toLocaleString([], {weekday:'short',hour:'2-digit',minute:'2-digit'})}`:''}`:'No alarm enabled';$('alarmToggle').textContent=state.alarm.enabled?'Disable alarm':'Enable alarm';
+  }
+  $('alarmForm').addEventListener('submit',async e=>{
+    e.preventDefault();const time=$('alarmTime').value;if(!time)return;
+    state.alarm.time=time;state.alarm.daily=$('alarmDaily').checked;state.alarm.enabled=true;state.alarm.nextAt=computeNextAlarm(time,state.alarm.daily);state.alarm.lastFired=null;save();await getAudio();renderAlarm();
+  });
+  $('alarmToggle').addEventListener('click',async()=>{
+    if(state.alarm.enabled){state.alarm.enabled=false;state.alarm.nextAt=null;}else{if(!state.alarm.time)state.alarm.time='07:00';state.alarm.enabled=true;state.alarm.nextAt=computeNextAlarm(state.alarm.time,state.alarm.daily);await getAudio();}
+    save();renderAlarm();
+  });
+  async function checkAlarm(){
+    if(!state.alarm.enabled||!state.alarm.nextAt)return;
+    const now=Date.now();if(now>=state.alarm.nextAt){const firedAt=state.alarm.nextAt;const firedKey=new Date(firedAt).toDateString();if(state.alarm.lastFired!==firedKey){state.alarm.lastFired=firedKey;playAlarmSound();sendNotification('Daylight alarm',`It's ${state.alarm.time}. Time for your reminder.`);if(state.alarm.daily){const next=new Date(firedAt);next.setDate(next.getDate()+1);state.alarm.nextAt=next.getTime();}else{state.alarm.enabled=false;state.alarm.nextAt=null;}save();renderAlarm();}}
+  }
+  // If an alarm time passed while the browser was closed, do not trigger a surprise late alarm on reopening.
+  if(state.alarm.enabled && state.alarm.nextAt && state.alarm.nextAt<Date.now()-60000){state.alarm.nextAt=computeNextAlarm(state.alarm.time,state.alarm.daily);save();}
+  renderAlarm();setInterval(checkAlarm,1000);updateNotificationStatus();
+
+  // Relationship / connection journal
+  function renderConnections(){
+    const list=$('connectionList');list.replaceChildren();$('connectionCount').textContent=`${state.connections.length} saved`;
+    if(!state.connections.length){list.append(make('div','empty','No check-ins saved yet. Add a thoughtful note above.'));return;}
+    [...state.connections].sort((a,b)=>b.createdAt-a.createdAt).forEach(entry=>{
+      const card=make('div','connection');const top=make('div','connection-top');const left=make('div');left.append(make('div','connection-person',entry.person),make('div','connection-type',entry.type));top.append(left,delButton('Delete check-in',()=>{state.connections=state.connections.filter(x=>x.id!==entry.id);save();renderConnections();}));card.append(top);
+      if(entry.note)card.append(make('p','connection-note',entry.note));
+      const meta=`Saved ${new Date(entry.createdAt).toLocaleDateString()}${entry.nextDate?` · Next check-in: ${entry.nextDate}`:''}`;card.append(make('div','connection-meta',meta));list.append(card);
+    });
+  }
+  $('connectionForm').addEventListener('submit',e=>{e.preventDefault();const person=$('personName').value.trim();const note=$('connectionNote').value.trim();if(!person){return;}
+    state.connections.push({id:crypto.randomUUID?.()||String(Date.now()+Math.random()),person,type:$('relationshipType').value,note,nextDate:$('checkInDate').value,createdAt:Date.now()});save();$('personName').value='';$('connectionNote').value='';$('checkInDate').value='';renderConnections();
+  });
+
+  renderTasks();renderHabits();renderConnections();
+
+  // Installable PWA support. Service worker caches the app shell for offline opening.
+  let installPrompt=null;
+  const installButton=$('installButton');
+  window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;installButton.style.display='inline-block';});
+  installButton.addEventListener('click',async()=>{
+    if(!installPrompt)return;
+    installPrompt.prompt();
+    await installPrompt.userChoice;
+    installPrompt=null;
+    installButton.style.display='none';
+  });
+  window.addEventListener('appinstalled',()=>{installButton.style.display='none';});
+  if('serviceWorker' in navigator && location.protocol!=='file:'){
+    window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(err=>console.warn('Offline support unavailable',err)));
+  }
+})();
+</script>
+</body>
+</html>

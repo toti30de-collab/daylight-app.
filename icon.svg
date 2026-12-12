@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+ <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f3d99f"/><stop offset="1" stop-color="#c8913e"/></linearGradient></defs>
+ <rect width="512" height="512" rx="112" fill="#10131c"/>
+ <rect x="42" y="42" width="428" height="428" rx="92" fill="#202737" stroke="#6d5632" stroke-width="8"/>
+ <circle cx="256" cy="214" r="91" fill="url(#g)"/>
+ <path d="M256 74v34M256 320v34M116 214h34M362 214h34M157 115l24 24M331 289l24 24M355 115l-24 24M181 289l-24 24" stroke="#e9bd68" stroke-width="18" stroke-linecap="round"/>
+ <path d="M148 374h216" stroke="#e9bd68" stroke-width="18" stroke-linecap="round"/>
+ <text x="256" y="424" text-anchor="middle" font-family="Arial,sans-serif" font-size="44" font-weight="700" fill="#f3d99f">DAYLIGHT</text>
+</svg>
